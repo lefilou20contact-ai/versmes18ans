@@ -39,7 +39,7 @@ class MainActivity : ComponentActivity() {
 
         // À remplacer plus tard par TON lien PayPal
         private const val PAYPAL_URL =
-            "https://www.paypal.com/"
+            "https://paypal.me/lefilou20yt?country.x=FR&locale.x=fr_FR"
     }
 
     private lateinit var webView: WebView
