@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Vers mes 18 ans</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+</head>
+
+<body>
+
+    <!-- ========================= -->
+    <!-- EN-TÊTE -->
+    <!-- ========================= -->
+
+    <header>
+
+        <h1>Vers mes 18 ans</h1>
+
+        <button
+            id="settingsButton"
+            class="settings-button"
+            aria-label="Ouvrir les réglages"
+        >
+            ⚙️
+        </button>
+
+    </header>
+
+
+    <!-- ========================= -->
+    <!-- CONTENU PRINCIPAL -->
+    <!-- ========================= -->
+
+    <main>
+
+        <section class="card">
+
+            <h2>Temps restant</h2>
+
+            <div
+                id="countdownContainer"
+                class="countdown"
+            >
+
+                <div class="time-box">
+                    <span id="days">0</span>
+                    <small>Jours</small>
+                </div>
+
+                <div class="time-box">
+                    <span id="hours">0</span>
+                    <small>Heures</small>
+                </div>
+
+                <div class="time-box">
+                    <span id="minutes">0</span>
+                    <small>Minutes</small>
+                </div>
+
+                <div class="time-box">
+                    <span id="seconds">0</span>
+                    <small>Secondes</small>
+                </div>
+
+            </div>
+
+            <p id="adultMessage" class="hidden">
+                🎉 Tu as déjà 18 ans !
+            </p>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- PROGRESSION -->
+        <!-- ========================= -->
+
+        <section class="card">
+
+            <h2>Progression vers tes 18 ans</h2>
+
+            <div class="progress-container">
+
+                <div id="progressBar"></div>
+
+            </div>
+
+            <p id="progressText">
+                0 %
+            </p>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- TEMPS VÉCU -->
+        <!-- ========================= -->
+
+        <section class="card">
+
+            <h2>Temps vécu</h2>
+
+            <div class="lifetime">
+
+                <div class="life-box">
+                    <span id="lifeYears">0</span>
+                    <small>Ans</small>
+                </div>
+
+                <div class="life-box">
+                    <span id="lifeMonths">0</span>
+                    <small>Mois</small>
+                </div>
+
+                <div class="life-box">
+                    <span id="lifeDays">0</span>
+                    <small>Jours</small>
+                </div>
+
+                <div class="life-box">
+                    <span id="lifeHours">0</span>
+                    <small>Heures</small>
+                </div>
+
+                <div class="life-box">
+                    <span id="lifeMinutes">0</span>
+                    <small>Minutes</small>
+                </div>
+
+                <div class="life-box">
+                    <span id="lifeSeconds">0</span>
+                    <small>Secondes</small>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ========================= -->
+    <!-- POP-UP RÉGLAGES -->
+    <!-- ========================= -->
+
+    <div
+        id="settingsOverlay"
+        class="settings-overlay"
+    >
+
+        <div
+            id="settingsPanel"
+            class="settings-panel"
+        >
+
+            <button
+                id="closeSettings"
+                class="close-button"
+            >
+                ✕
+            </button>
+
+            <h2>⚙️ Réglages</h2>
+
+
+            <!-- DATE DE NAISSANCE -->
+
+            <div class="setting-group">
+
+                <label for="birthDate">
+                    Date de naissance
+                </label>
+
+                <input
+                    type="date"
+                    id="birthDate"
+                >
+
+            </div>
+
+
+            <!-- HEURE DE NAISSANCE -->
+
+            <div class="setting-group">
+
+                <label for="birthTime">
+                    Heure de naissance
+                </label>
+
+                <input
+                    type="time"
+                    id="birthTime"
+                >
+
+            </div>
+
+
+            <button
+                id="saveBirth"
+                class="primary-button"
+            >
+                💾 Enregistrer
+            </button>
+
+
+            <!-- THÈME -->
+
+            <div class="setting-group">
+
+                <label for="theme">
+                    Thème
+                </label>
+
+                <select id="theme">
+
+                    <option value="system">
+                        Système
+                    </option>
+
+                    <option value="light">
+                        Clair
+                    </option>
+
+                    <option value="dark">
+                        Sombre
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- COULEUR -->
+
+            <div class="setting-group">
+
+                <label for="accentColor">
+                    Couleur principale
+                </label>
+
+                <input
+                    type="color"
+                    id="accentColor"
+                    value="#4CAF50"
+                >
+
+            </div>
+
+
+            <!-- ========================= -->
+            <!-- SOUTIEN -->
+            <!-- ========================= -->
+
+            <div class="support-section">
+
+                <h3>❤️ Me soutenir</h3>
+
+                <p>
+                    Si tu apprécies l'application,
+                    tu peux soutenir son développement.
+                </p>
+
+
+                <button
+                    id="paypalButton"
+                    class="support-button"
+                >
+                    💳 Me soutenir (PayPal)
+                </button>
+
+
+                <button
+                    id="rewardedButton"
+                    class="support-button"
+                >
+                    📺 Me soutenir (pub)
+                </button>
+
+
+                <p
+                    id="rewardMessage"
+                    class="reward-message"
+                ></p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

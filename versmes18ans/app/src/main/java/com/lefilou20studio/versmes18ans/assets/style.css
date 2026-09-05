@@ -1,0 +1,589 @@
+/* =========================================
+   VARIABLES
+========================================= */
+
+:root {
+    --accent: #4CAF50;
+
+    --background: #f3f7fb;
+    --background2: #dfe9f3;
+
+    --card: rgba(255, 255, 255, 0.95);
+
+    --text: #222;
+    --text-secondary: #666;
+
+    --shadow: rgba(0, 0, 0, 0.15);
+}
+
+
+/* =========================================
+   THÈME SOMBRE
+========================================= */
+
+body.dark {
+
+    --background: #0f172a;
+    --background2: #1e293b;
+
+    --card: rgba(255, 255, 255, 0.10);
+
+    --text: white;
+    --text-secondary: #cbd5e1;
+
+    --shadow: rgba(0, 0, 0, 0.4);
+}
+
+
+/* =========================================
+   GLOBAL
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+
+    margin: 0;
+
+    min-height: 100vh;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    color: var(--text);
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--background),
+            var(--background2)
+        );
+
+    transition:
+        background 0.3s,
+        color 0.3s;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+header {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+}
+
+
+header h1 {
+
+    margin: 0;
+
+    font-size: 28px;
+
+    color: var(--accent);
+}
+
+
+.settings-button {
+
+    position: absolute;
+
+    right: 18px;
+
+    top: 18px;
+
+    width: 48px;
+    height: 48px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: var(--accent);
+
+    color: white;
+
+    font-size: 22px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 4px 12px var(--shadow);
+
+    transition:
+        transform 0.2s;
+}
+
+
+.settings-button:hover {
+
+    transform: scale(1.08);
+}
+
+
+/* =========================================
+   MAIN
+========================================= */
+
+main {
+
+    width: min(
+        900px,
+        calc(100% - 30px)
+    );
+
+    margin: auto;
+
+    padding-bottom: 30px;
+}
+
+
+/* =========================================
+   CARTES
+========================================= */
+
+.card {
+
+    margin-bottom: 20px;
+
+    padding: 25px;
+
+    border-radius: 20px;
+
+    background: var(--card);
+
+    box-shadow:
+        0 8px 25px var(--shadow);
+
+    backdrop-filter: blur(10px);
+
+    text-align: center;
+}
+
+
+.card h2 {
+
+    margin-top: 0;
+}
+
+
+/* =========================================
+   COUNTDOWN
+========================================= */
+
+.countdown {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 15px;
+
+    margin-top: 25px;
+}
+
+
+.time-box,
+.life-box {
+
+    padding: 15px;
+
+    border-radius: 15px;
+
+    background:
+        rgba(128, 128, 128, 0.10);
+}
+
+
+.time-box span,
+.life-box span {
+
+    display: block;
+
+    font-size: 34px;
+
+    font-weight: bold;
+
+    color: var(--accent);
+}
+
+
+.time-box small,
+.life-box small {
+
+    color:
+        var(--text-secondary);
+
+    font-size: 13px;
+}
+
+
+/* =========================================
+   PROGRESSION
+========================================= */
+
+.progress-container {
+
+    width: 100%;
+
+    height: 22px;
+
+    margin-top: 20px;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    background:
+        rgba(128, 128, 128, 0.25);
+}
+
+
+#progressBar {
+
+    width: 0%;
+
+    height: 100%;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--accent),
+            #7cff7c
+        );
+
+    transition:
+        width 0.5s;
+}
+
+
+#progressText {
+
+    margin-bottom: 0;
+
+    font-weight: bold;
+
+    color: var(--accent);
+}
+
+
+/* =========================================
+   TEMPS VÉCU
+========================================= */
+
+.lifetime {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 12px;
+}
+
+
+/* =========================================
+   POP-UP RÉGLAGES
+========================================= */
+
+.settings-overlay {
+
+    position: fixed;
+
+    inset: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+
+    background:
+        rgba(0, 0, 0, 0.60);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.25s,
+        visibility 0.25s;
+
+    z-index: 1000;
+}
+
+
+.settings-overlay.open {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    pointer-events: auto;
+}
+
+
+.settings-panel {
+
+    position: relative;
+
+    width: min(
+        500px,
+        100%
+    );
+
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    padding: 30px;
+
+    border-radius: 24px;
+
+    background: var(--card);
+
+    color: var(--text);
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.4);
+
+    transform:
+        scale(0.9);
+
+    transition:
+        transform 0.25s;
+}
+
+
+.settings-overlay.open
+.settings-panel {
+
+    transform:
+        scale(1);
+}
+
+
+.close-button {
+
+    position: absolute;
+
+    right: 15px;
+
+    top: 15px;
+
+    width: 38px;
+    height: 38px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background:
+        rgba(128, 128, 128, 0.20);
+
+    color: var(--text);
+
+    font-size: 18px;
+
+    cursor: pointer;
+}
+
+
+/* =========================================
+   RÉGLAGES
+========================================= */
+
+.setting-group {
+
+    margin: 20px 0;
+
+    text-align: left;
+}
+
+
+.setting-group label {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-weight: bold;
+}
+
+
+input,
+select {
+
+    width: 100%;
+
+    padding: 12px;
+
+    border: 2px solid
+        rgba(128, 128, 128, 0.25);
+
+    border-radius: 10px;
+
+    background:
+        rgba(128, 128, 128, 0.10);
+
+    color: var(--text);
+
+    font-size: 16px;
+}
+
+
+/* =========================================
+   BOUTONS
+========================================= */
+
+button {
+
+    font-family: inherit;
+}
+
+
+.primary-button,
+.support-button {
+
+    width: 100%;
+
+    padding: 13px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: var(--accent);
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s,
+        opacity 0.2s;
+
+    margin-top: 8px;
+}
+
+
+.primary-button:hover,
+.support-button:hover {
+
+    transform: translateY(-2px);
+
+    opacity: 0.9;
+}
+
+
+/* =========================================
+   SOUTIEN
+========================================= */
+
+.support-section {
+
+    margin-top: 30px;
+
+    padding-top: 20px;
+
+    border-top:
+        1px solid
+        rgba(128, 128, 128, 0.25);
+
+    text-align: center;
+}
+
+
+.support-section h3 {
+
+    margin-bottom: 5px;
+}
+
+
+.support-section p {
+
+    color:
+        var(--text-secondary);
+
+    font-size: 14px;
+}
+
+
+.reward-message {
+
+    min-height: 20px;
+
+    color: var(--accent);
+
+    font-weight: bold;
+}
+
+
+/* =========================================
+   UTILITAIRES
+========================================= */
+
+.hidden {
+
+    display: none;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    .countdown {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .lifetime {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .settings-panel {
+
+        padding: 25px 20px;
+    }
+
+    .time-box span,
+    .life-box span {
+
+        font-size: 28px;
+    }
+}
