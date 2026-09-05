@@ -727,24 +727,15 @@ setInterval(
    PAYPAL
 ========================================= */
 
+const PAYPAL_URL =
+    "https://paypal.me/lefilou20yt?country.x=FR&locale.x=fr_FR";
+
 paypalButton.addEventListener(
     "click",
     () => {
 
-        if (
-            window.Android &&
-            typeof window.Android.openPayPal ===
-            "function"
-        ) {
-
-            window.Android.openPayPal();
-
-        } else {
-
-            alert(
-                "Le lien PayPal sera disponible dans la version Android."
-            );
-        }
+        // Fonctionne sur le site GitHub et dans l'application Android.
+        window.open(PAYPAL_URL, "_blank");
     }
 );
 
