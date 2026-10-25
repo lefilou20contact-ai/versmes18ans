@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <title>Vers mes 18 ans</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header>
+    <p class="eyebrow">CHAQUE SECONDE COMPTE</p>
+    <h1>Vers mes <span>18 ans</span></h1>
+    <p class="muted">Ton compte à rebours personnel.</p>
+  </header>
+
+  <section class="card">
+    <h2>Ta naissance</h2>
+    <label for="birthDate">Date de naissance</label>
+    <input id="birthDate" type="date" value="2012-08-13">
+    <div class="two">
+      <div><label for="birthHour">Heure</label><input id="birthHour" type="number" min="0" max="23" value="12"></div>
+      <div><label for="birthMinute">Minute</label><input id="birthMinute" type="number" min="0" max="59" value="0"></div>
+    </div>
+    <button id="saveBirth">Enregistrer</button>
+    <p class="small muted">Ces informations restent enregistrées sur cet appareil.</p>
+  </section>
+
+  <section class="card">
+    <h2 id="countdownTitle">Avant tes 18 ans</h2>
+    <p id="status" class="status">Calcul en cours…</p>
+    <div class="counter">
+      <div><strong id="days">—</strong><span>jours</span></div>
+      <div><strong id="hours">—</strong><span>heures</span></div>
+      <div><strong id="minutes">—</strong><span>minutes</span></div>
+      <div><strong id="seconds">—</strong><span>secondes</span></div>
+    </div>
+    <div class="progress-label"><span>Progression vers 18 ans</span><b id="progressText">0 %</b></div>
+    <div class="track"><div id="progressBar"></div></div>
+  </section>
+
+  <section class="card">
+    <h2>Le temps déjà vécu</h2>
+    <p id="livedTime" class="lived">Calcul en cours…</p>
+  </section>
+
+  <section class="card">
+    <h2>Me soutenir</h2>
+    <p class="muted small">Merci de soutenir le développement de l’application.</p>
+    <button id="paypalButton" class="secondary">💳 Me soutenir (PayPal)</button>
+    <button id="rewardedButton" class="secondary">📺 Me soutenir (pub)</button>
+    <p id="rewardMessage" class="small muted" aria-live="polite"></p>
+  </section>
+  <footer>Vers mes 18 ans · Version 1.0.0</footer>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
