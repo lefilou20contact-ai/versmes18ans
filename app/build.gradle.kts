@@ -3,10 +3,12 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
+// Une valeur vide (variable GitHub non définie) est ignorée -> on retombe sur l'ID de test.
 fun configuredId(propertyName: String, envName: String, fallback: String): String =
-    (providers.gradleProperty(propertyName).orNull
-        ?: providers.environmentVariable(envName).orNull
-        ?: fallback).trim()
+    listOf(
+        providers.gradleProperty(propertyName).orNull,
+        providers.environmentVariable(envName).orNull
+    ).firstNotNullOfOrNull { it?.trim()?.takeIf(String::isNotEmpty) } ?: fallback
 
 val admobAppId = configuredId(
     "ADMOB_APP_ID", "ADMOB_APP_ID",
@@ -20,6 +22,16 @@ val admobRewardedId = configuredId(
     "ADMOB_REWARDED_ID", "ADMOB_REWARDED_ID",
     "ca-app-pub-3940256099942544/5224354917"
 )
+
+require("~" in admobAppId && "/" !in admobAppId) {
+    "ADMOB_APP_ID invalide : il doit contenir '~' (ex. ca-app-pub-XXXX~YYYY), reçu : $admobAppId"
+}
+require("/" in admobBannerId && "~" !in admobBannerId) {
+    "ADMOB_BANNER_ID invalide : il doit contenir '/' (ex. ca-app-pub-XXXX/YYYY), reçu : $admobBannerId"
+}
+require("/" in admobRewardedId && "~" !in admobRewardedId) {
+    "ADMOB_REWARDED_ID invalide : il doit contenir '/' (ex. ca-app-pub-XXXX/YYYY), reçu : $admobRewardedId"
+}
 
 android {
     namespace = "com.lefilou20studio.versmes18ans"

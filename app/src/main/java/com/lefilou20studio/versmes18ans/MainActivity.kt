@@ -34,6 +34,7 @@ class MainActivity : ComponentActivity() {
 
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
+            fitsSystemWindows = true // targetSdk 35 : évite que la bannière passe sous la barre d'état
             layoutParams = ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT
@@ -80,7 +81,7 @@ class MainActivity : ComponentActivity() {
     private fun makeWebView(): WebView = WebView(this).apply {
         settings.javaScriptEnabled = true
         settings.domStorageEnabled = true
-        settings.allowFileAccess = true
+        settings.allowFileAccess = false // file:///android_asset reste accessible
         settings.allowContentAccess = false
         webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(
