@@ -10,17 +10,19 @@ fun configuredId(propertyName: String, envName: String, fallback: String): Strin
         providers.environmentVariable(envName).orNull
     ).firstNotNullOfOrNull { it?.trim()?.takeIf(String::isNotEmpty) } ?: fallback
 
+val admobTestPrefix = "ca-app-pub-3940256099942544"
+
 val admobAppId = configuredId(
     "ADMOB_APP_ID", "ADMOB_APP_ID",
-    "ca-app-pub-3940256099942544~3347511713"
+    "$admobTestPrefix~3347511713"
 )
 val admobBannerId = configuredId(
     "ADMOB_BANNER_ID", "ADMOB_BANNER_ID",
-    "ca-app-pub-3940256099942544/9214589741"
+    "$admobTestPrefix/9214589741"
 )
 val admobRewardedId = configuredId(
     "ADMOB_REWARDED_ID", "ADMOB_REWARDED_ID",
-    "ca-app-pub-3940256099942544/5224354917"
+    "$admobTestPrefix/5224354917"
 )
 
 require("~" in admobAppId && "/" !in admobAppId) {
@@ -33,20 +35,57 @@ require("/" in admobRewardedId && "~" !in admobRewardedId) {
     "ADMOB_REWARDED_ID invalide : il doit contenir '/' (ex. ca-app-pub-XXXX/YYYY), reçu : $admobRewardedId"
 }
 
+// Build destiné au Play Store : on refuse les IDs de test AdMob et l'absence de clé de signature.
+val isReleaseBuild = gradle.startParameter.taskNames.any { it.contains("release", ignoreCase = true) }
+val keystoreFile = providers.environmentVariable("KEYSTORE_FILE").orNull?.trim()?.takeIf(String::isNotEmpty)
+
+if (isReleaseBuild) {
+    require(
+        listOf(admobAppId, admobBannerId, admobRewardedId).none { it.startsWith(admobTestPrefix) }
+    ) {
+        "Build release refusé : des IDs AdMob de TEST sont utilisés. " +
+            "Renseigne les variables GitHub ADMOB_APP_ID, ADMOB_BANNER_ID et ADMOB_REWARDED_ID avec tes vrais IDs."
+    }
+    require(keystoreFile != null) {
+        "Build release refusé : clé de signature absente (secrets KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD)."
+    }
+}
+
 android {
     namespace = "com.lefilou20studio.versmes18ans"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.lefilou20studio.versmes18ans"
         minSdk = 23
-        targetSdk = 35
-        versionCode = 1
+        targetSdk = 36
+        // Sur GitHub Actions, le numéro de build s'incrémente tout seul (Google Play exige un versionCode plus grand à chaque envoi).
+        versionCode = providers.environmentVariable("GITHUB_RUN_NUMBER").orNull?.toIntOrNull() ?: 1
         versionName = "1.0.0"
 
         manifestPlaceholders["admobAppId"] = admobAppId
         buildConfigField("String", "ADMOB_BANNER_ID", "\"$admobBannerId\"")
         buildConfigField("String", "ADMOB_REWARDED_ID", "\"$admobRewardedId\"")
+    }
+
+    signingConfigs {
+        create("release") {
+            if (keystoreFile != null) {
+                storeFile = file(keystoreFile)
+                storePassword = providers.environmentVariable("KEYSTORE_PASSWORD").orNull
+                keyAlias = providers.environmentVariable("KEY_ALIAS").orNull
+                keyPassword = providers.environmentVariable("KEY_PASSWORD").orNull
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            if (keystoreFile != null) {
+                signingConfig = signingConfigs.getByName("release")
+            }
+        }
     }
 
     buildFeatures { buildConfig = true }
