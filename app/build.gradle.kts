@@ -57,7 +57,7 @@ android {
 
     defaultConfig {
         applicationId = "com.lefilou20studio.versmes18ans"
-        minSdk = 23
+        minSdk = 24
         targetSdk = 36
         // Sur GitHub Actions, le numéro de build s'incrémente tout seul (Google Play exige un versionCode plus grand à chaque envoi).
         versionCode = providers.environmentVariable("GITHUB_RUN_NUMBER").orNull?.toIntOrNull() ?: 1
