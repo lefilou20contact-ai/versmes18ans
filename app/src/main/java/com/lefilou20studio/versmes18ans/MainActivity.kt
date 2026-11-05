@@ -284,6 +284,6 @@ class MainActivity : ComponentActivity() {
 
     private companion object {
         const val PRIVACY_POLICY_URL =
-            "https://lefilou20contact-ai.github.io/versmes18ans/privacy.html"
+            "https://lefilou20contact-ai.github.io/privacy.html"
     }
 }
