@@ -100,4 +100,5 @@ android {
 dependencies {
     implementation("androidx.activity:activity-ktx:1.10.1")
     implementation("com.google.android.gms:play-services-ads:24.6.0")
+    implementation("com.google.android.ump:user-messaging-platform:3.2.0")
 }
