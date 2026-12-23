@@ -80,6 +80,35 @@ function update() {
     `${years} an(s), ${months} mois, ${rest.days} jour(s), ` +
     `${rest.hours} h ${rest.minutes} min ${rest.seconds} s`;
 }
+// Notifications aux étapes importantes du compte à rebours (suggestion d'un testeur).
+// La page calcule les dates des jalons, l'application Android programme les notifications.
+function scheduleMilestones() {
+  if (!window.Android || typeof window.Android.scheduleMilestones !== "function") return;
+  const birth = getBirth();
+  if (!birth || Number.isNaN(birth.getTime()) || birth > new Date()) return;
+  const eighteenth = new Date(birth);
+  eighteenth.setFullYear(eighteenth.getFullYear() + 18);
+  const now = new Date();
+  const at = (years, months, days) => {
+    const d = new Date(eighteenth);
+    d.setFullYear(d.getFullYear() - years);
+    d.setMonth(d.getMonth() - months);
+    d.setDate(d.getDate() - days);
+    return d;
+  };
+  const milestones = [
+    { date: at(1, 0, 0), title: "Plus qu'un an ! 🎂", text: "Dans un an jour pour jour, tu auras 18 ans." },
+    { date: at(0, 6, 0), title: "Plus que 6 mois ! ⏳", text: "La moitié de ta dernière année avant tes 18 ans est passée." },
+    { date: at(0, 0, 100), title: "Plus que 100 jours ! 🔢", text: "Le compte à rebours entre dans ses 100 derniers jours." },
+    { date: at(0, 0, 30), title: "Plus que 30 jours ! 📅", text: "Un mois avant tes 18 ans." },
+    { date: at(0, 0, 7), title: "Plus qu'une semaine ! 🎉", text: "Dans 7 jours, tu auras 18 ans." },
+    { date: at(0, 0, 1), title: "Demain, tu as 18 ans ! 🎈", text: "Plus qu'un jour avant tes 18 ans." },
+    { date: eighteenth, title: "Joyeux anniversaire, tu as 18 ans ! 🎂🎉", text: "Le compte à rebours est terminé. Bienvenue dans l'âge adulte !" }
+  ]
+    .filter(m => m.date > now)
+    .map(m => ({ at: m.date.getTime(), title: m.title, text: m.text }));
+  window.Android.scheduleMilestones(JSON.stringify(milestones));
+}
 $("saveBirth").addEventListener("click", () => {
   const birth = getBirth();
   if (!birth || Number.isNaN(birth.getTime()) || birth > new Date()) {
@@ -92,6 +121,7 @@ $("saveBirth").addEventListener("click", () => {
     minute: Number(minuteInput.value) || 0
   }));
   update();
+  scheduleMilestones();
   $("status").textContent = "Informations enregistrées.";
 });
 $("paypalButton").addEventListener("click", () => {
@@ -114,4 +144,5 @@ window.onRewardedAdCompleted = () => {
   $("rewardMessage").textContent = "Merci pour ton soutien !";
 };
 update();
+scheduleMilestones();
 setInterval(update, 1000);

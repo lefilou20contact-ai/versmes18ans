@@ -204,6 +204,39 @@ class MainActivity : ComponentActivity() {
     }
 
     private inner class AndroidBridge {
+        /**
+         * Reçoit les jalons du compte à rebours calculés par la page web
+         * (JSON : [{"at": epochMillis, "title": "...", "text": "..."}])
+         * et programme les notifications correspondantes.
+         */
+        @JavascriptInterface
+        fun scheduleMilestones(json: String) {
+            runOnUiThread {
+                try {
+                    val array = org.json.JSONArray(json)
+                    val milestones = List(array.length()) { i ->
+                        val item = array.getJSONObject(i)
+                        MilestoneNotifications.Milestone(
+                            item.getLong("at"),
+                            item.getString("title"),
+                            item.getString("text")
+                        )
+                    }
+                    MilestoneNotifications.schedule(this@MainActivity, milestones)
+                    if (MilestoneNotifications.hasUpcoming(this@MainActivity) &&
+                        MilestoneNotifications.shouldRequestPermission(this@MainActivity)
+                    ) {
+                        requestPermissions(
+                            arrayOf(android.Manifest.permission.POST_NOTIFICATIONS),
+                            REQUEST_NOTIFICATION_PERMISSION
+                        )
+                    }
+                } catch (e: Exception) {
+                    Log.w("VersMes18Ans", "Jalons invalides : ${e.message}")
+                }
+            }
+        }
+
         @JavascriptInterface
         fun openPayPal() {
             runOnUiThread {
@@ -283,6 +316,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private companion object {
+        const val REQUEST_NOTIFICATION_PERMISSION = 1801
         const val PRIVACY_POLICY_URL =
             "https://lefilou20contact-ai.github.io/privacy.html"
     }
