@@ -81,7 +81,14 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            // R8 : optimisation, réduction et obscurcissement du code (exigence Play DEX au 15 février 2027).
+            // Le mapping de désobscurcissement est inclus automatiquement dans l'AAB (AGP >= 4.1).
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
             if (keystoreFile != null) {
                 signingConfig = signingConfigs.getByName("release")
             }
