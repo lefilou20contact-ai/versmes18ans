@@ -45,6 +45,8 @@ class MainActivity : ComponentActivity() {
 
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
+            // Fond sombre de l'app : visible derrière la barre de navigation transparente.
+            setBackgroundColor(0xFF0B1220.toInt())
             fitsSystemWindows = true // targetSdk 35+ : évite que la bannière passe sous la barre d'état
             layoutParams = ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
@@ -83,6 +85,7 @@ class MainActivity : ComponentActivity() {
         val policyLink = TextView(this).apply {
             text = "Politique de confidentialité"
             textSize = 12f
+            setTextColor(0xFFA8B4C8.toInt())
             gravity = Gravity.CENTER
             setPadding(16, 20, 16, 20)
             paintFlags = paintFlags or android.graphics.Paint.UNDERLINE_TEXT_FLAG
@@ -102,6 +105,7 @@ class MainActivity : ComponentActivity() {
         privacyButton = TextView(this).apply {
             text = "Paramètres de confidentialité (publicités)"
             textSize = 12f
+            setTextColor(0xFFA8B4C8.toInt())
             gravity = Gravity.CENTER
             setPadding(16, 20, 16, 20)
             visibility = android.view.View.GONE
